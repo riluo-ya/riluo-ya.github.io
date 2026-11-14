@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#b9d8ff"/>
+      <stop offset="42%" stop-color="#ff8fbf"/>
+      <stop offset="100%" stop-color="#ffd24c"/>
+    </linearGradient>
+    <linearGradient id="sun" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fff6e3"/>
+      <stop offset="55%" stop-color="#ffd24c"/>
+      <stop offset="100%" stop-color="#ff6f9c"/>
+    </linearGradient>
+    <clipPath id="round"><circle cx="100" cy="100" r="100"/></clipPath>
+  </defs>
+
+  <g clip-path="url(#round)">
+    <!-- 日落天空 -->
+    <rect width="200" height="200" fill="url(#sky)"/>
+
+    <!-- 落日 -->
+    <circle cx="100" cy="118" r="54" fill="url(#sun)" stroke="#1a1a2e" stroke-width="4"/>
+    <!-- 复古日落条纹 -->
+    <g fill="#ff8fbf" stroke="#1a1a2e" stroke-width="2">
+      <rect x="42" y="128" width="116" height="7"/>
+      <rect x="42" y="143" width="116" height="8"/>
+      <rect x="42" y="159" width="116" height="10"/>
+    </g>
+
+    <!-- 小云 -->
+    <g fill="#fff6e3" stroke="#1a1a2e" stroke-width="3.5" stroke-linejoin="round">
+      <path d="M18 62 C6 62 6 48 18 48 C20 34 42 34 46 48 C56 42 70 48 68 58 C78 62 72 70 62 68 L24 68 C14 70 10 66 18 62 Z"/>
+      <path d="M132 38 C122 38 122 27 132 27 C134 16 152 16 155 27 C164 22 176 28 174 36 C183 40 178 47 169 45 L138 45 C129 47 126 42 132 38 Z"/>
+    </g>
+
+    <!-- 四角星 -->
+    <path d="M163 74 L168 86 L180 91 L168 96 L163 108 L158 96 L146 91 L158 86 Z"
+          fill="#fff6e3" stroke="#1a1a2e" stroke-width="3" stroke-linejoin="round"/>
+
+    <!-- 音符（音游玩家） -->
+    <g fill="#1a1a2e">
+      <ellipse cx="46" cy="158" rx="11" ry="8" transform="rotate(-20 46 158)"/>
+      <rect x="54" y="112" width="4.5" height="44"/>
+      <path d="M54 112 C68 108 76 116 74 126 C70 120 64 120 54 122 Z"/>
+    </g>
+  </g>
+</svg>

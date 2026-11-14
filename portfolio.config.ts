@@ -33,6 +33,10 @@ export type LinkCard = {
 
 export type PortfolioConfig = {
   identity: {
+    /** 首屏圆形贴纸头像，放在 public/ 下，填 / 开头的路径 */
+    avatar: string;
+    /** 头像无障碍说明 */
+    avatarAlt: string;
     /** 巨型主标题 */
     name: string;
     /** 完整称呼，用于页面标题与页脚 */
@@ -49,7 +53,7 @@ export type PortfolioConfig = {
     timezone: string;
     /** 状态小徽章 */
     availability: string;
-    /** 关于我那两三句 */
+    /** 关于我那一句，越短越好 */
     about: string[];
   };
 
@@ -123,6 +127,8 @@ export type PortfolioConfig = {
       recentHeader: string;
       speech1: string;
       speech2: string;
+      /** 左栏卡片下方那句轻口吻小字 */
+      note: string;
       footerLabel: string;
       meta: string;
     };
@@ -150,18 +156,18 @@ export type PortfolioConfig = {
 
 export const config: PortfolioConfig = {
   identity: {
+    avatar: "/avatar-placeholder.svg",
+    avatarAlt: "日落-ya 的头像（占位图，可替换）",
     name: "日落-ya",
     fullName: "日落-ya",
     role: "山东音游玩家一枚",
     greeting: "嗨，我是",
-    bio: "一个爱折腾的 00 后，偶尔写点代码，偶尔发点呆。",
+    bio: "山东音游玩家一枚",
     location: "山东",
     timezone: "CST · UTC+8",
     availability: "随时欢迎来聊",
     about: [
       "山东的 00 后，音游玩家一枚，日常和节奏、谱面打交道。",
-      "喜欢把好玩的东西折腾明白，也喜欢把折腾的过程随手记下来。",
-      "这里是我的小小角落，随便逛，别客气。",
     ],
   },
 
@@ -271,7 +277,7 @@ export const config: PortfolioConfig = {
 
   copy: {
     hero: {
-      heroBadge: "★ 00 后 · 山东音游玩家 · 爱折腾",
+      heroBadge: "★ 00 后 · 爱折腾 · 欢迎来逛",
       ctaPrimary: "给我发邮件 →",
       ctaSecondary: "去 GitHub 逛逛",
       quickLinksLabel: "或者从这里直接逛",
@@ -292,10 +298,11 @@ export const config: PortfolioConfig = {
       chapterBadge: "第三章 · 关于我",
       titleLine1: "关于",
       titleLine2: "我",
-      aboutHeader: "三句话介绍",
+      aboutHeader: "一句话介绍",
       recentHeader: "最近在…",
       speech1: "天边燃着橙红日落，",
       speech2: "那是梦想永不落幕的光",
+      note: "随便逛，别客气 ☆",
       footerLabel: "日落-ya · 第三章 · 关于我",
       meta: "山东 · 00 后 · CST · UTC+8",
     },

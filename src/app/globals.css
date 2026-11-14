@@ -1,13 +1,7 @@
 @import "tailwindcss";
 
-/* 站酷快乐体（ZCOOL KuaiLe, OFL）已本地化，国内也能秒开、无需联网 */
-@font-face {
-  font-family: "ZCOOL KuaiLe Local";
-  src: url("/fonts/ZCOOLKuaiLe-Regular.woff2") format("woff2");
-  font-weight: 400;
-  font-style: normal;
-  font-display: swap;
-}
+/* 站酷快乐体（ZCOOL KuaiLe, OFL）已本地化在 public/fonts/，
+   @font-face 由 layout.tsx 按 Pages 子路径动态注入，这里只声明字体栈。 */
 
 :root {
   --cn-display: "ZCOOL KuaiLe Local", "ZCOOL KuaiLe", "PingFang SC",

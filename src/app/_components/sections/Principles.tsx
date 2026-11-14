@@ -51,34 +51,46 @@ export function Principles() {
       </Parallax>
 
       <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 pt-16 sm:pt-20 pb-[24%] sm:pb-[22%] lg:pb-[18%]">
-        <div className="flex flex-col items-center text-center mb-6 md:mb-8">
+        <div className="flex flex-col items-center text-center mb-4 md:mb-5">
           <Reveal y={-10}>
             <BadgeCorner tone="ink">{copy.about.chapterBadge}</BadgeCorner>
           </Reveal>
           <Reveal y={30} delay={0.1}>
             <h2
-              className="font-display leading-[0.95] mt-3 pb-4 sm:pb-6"
+              className="font-display leading-[0.95] mt-3 pb-3 sm:pb-5"
               style={{ fontSize: "clamp(2.75rem, 11vw, 7rem)" }}
             >
               <span className="text-cream text-stripe-sm">{copy.about.titleLine1}</span>
               <span className="text-pink-deep text-sticker mx-2">{copy.about.titleLine2}</span>
             </h2>
           </Reveal>
+        </div>
 
-          <Reveal delay={0.2}>
-            <div className="mt-2 flex items-end gap-2 md:gap-4 justify-center">
-              <div className="w-24 sm:w-32 md:w-40 animate-bob">
-                <HandSticker className="w-full sticker" pointing />
-              </div>
-              <div className="w-24 sm:w-28 md:w-36 animate-bob" style={{ animationDelay: "-1.5s" }}>
-                <Mascot body="#cdb6ff" belly="#f1eaff" cheek="#ff8fbf" className="sticker" />
-              </div>
+        {/* 签名句放成这一屏的主角 */}
+        <Reveal delay={0.18} y={20} className="max-w-3xl mx-auto mb-6 sm:mb-8">
+          <div className="rotate-[-1.5deg] bg-cream border-[4px] border-ink rounded-[28px] sticker px-5 sm:px-8 py-4 sm:py-6">
+            <div
+              className="font-display text-ink leading-[1.35] text-center"
+              style={{ fontSize: "clamp(1.35rem, 4.2vw, 2.6rem)" }}
+            >
+              {copy.about.speech1}
+              <br />
+              <span className="text-pink-deep text-sticker-sm">{copy.about.speech2}</span>
             </div>
-          </Reveal>
+          </div>
+        </Reveal>
+
+        <div className="flex items-end justify-center gap-2 md:gap-4 mb-6 md:mb-8">
+          <div className="w-20 sm:w-24 md:w-28 animate-bob">
+            <HandSticker className="w-full sticker" pointing />
+          </div>
+          <div className="w-20 sm:w-24 md:w-28 animate-bob" style={{ animationDelay: "-1.5s" }}>
+            <Mascot body="#cdb6ff" belly="#f1eaff" cheek="#ff8fbf" className="sticker" />
+          </div>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6 max-w-4xl mx-auto items-start">
-          {/* 两三句平实介绍 */}
+          {/* 只留一句，轻一点 */}
           <div className="flex flex-col gap-3">
             <div className="font-display text-[11px] tracking-[0.2em] text-ink/70 pl-2">
               {copy.about.aboutHeader}
@@ -99,10 +111,8 @@ export function Principles() {
               </div>
             </Reveal>
             <Reveal x={-30} delay={0.2}>
-              <SpeechBubble className="rotate-[-3deg] mt-2">
-                {copy.about.speech1}
-                <br />
-                <span className="text-pink-deep">{copy.about.speech2}</span>
+              <SpeechBubble className="rotate-[-3deg] mt-1 scale-90 origin-left">
+                {copy.about.note}
               </SpeechBubble>
             </Reveal>
           </div>

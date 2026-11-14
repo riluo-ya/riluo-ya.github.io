@@ -93,10 +93,20 @@ export function Hero() {
           <BadgeCorner tone="ink">{copy.hero.heroBadge}</BadgeCorner>
         </Reveal>
 
-        <Reveal delay={0.08} y={20} className="relative z-[5] mt-3">
-          <p className="font-display text-2xl sm:text-3xl md:text-4xl text-cream text-sticker-sm">
-            {identity.greeting}
-          </p>
+        <Reveal delay={0.08} y={20} className="relative z-[5] mt-2">
+          <div className="flex items-center justify-center gap-3 sm:gap-4">
+            <div className="shrink-0 rotate-[-8deg]">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src={`${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}${identity.avatar}`}
+                alt={identity.avatarAlt}
+                className="w-16 h-16 sm:w-20 sm:h-20 md:w-24 md:h-24 rounded-full object-cover border-[4px] border-ink sticker animate-bob"
+              />
+            </div>
+            <p className="font-display text-2xl sm:text-3xl md:text-4xl text-cream text-sticker-sm">
+              {identity.greeting}
+            </p>
+          </div>
         </Reveal>
 
         <Reveal delay={0.1} y={40} className="relative z-[5]">
