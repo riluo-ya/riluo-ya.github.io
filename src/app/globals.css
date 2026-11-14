@@ -1,0 +1,238 @@
+@import "tailwindcss";
+
+/* 站酷快乐体（ZCOOL KuaiLe, OFL）已本地化，国内也能秒开、无需联网 */
+@font-face {
+  font-family: "ZCOOL KuaiLe Local";
+  src: url("/fonts/ZCOOLKuaiLe-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --cn-display: "ZCOOL KuaiLe Local", "ZCOOL KuaiLe", "PingFang SC",
+    "Hiragino Sans GB", "Microsoft YaHei", "WenQuanYi Micro Hei", sans-serif;
+  --cn-body: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei",
+    "Noto Sans SC", "WenQuanYi Micro Hei", system-ui, sans-serif;
+  --pink-hero: #ff6f9c;
+  --pink-deep: #e23f7a;
+  --blue-sky: #b9d8ff;
+  --blue-deep: #5b8def;
+  --lavender: #cdb6ff;
+  --lavender-deep: #8b6cf0;
+  --yellow-sun: #ffd24c;
+  --yellow-deep: #f0a800;
+  --cream: #fff6e3;
+  --ink: #1a1a2e;
+  --paper: #fffaf0;
+}
+
+@theme inline {
+  --color-pink-hero: var(--pink-hero);
+  --color-pink-deep: var(--pink-deep);
+  --color-blue-sky: var(--blue-sky);
+  --color-blue-deep: var(--blue-deep);
+  --color-lavender: var(--lavender);
+  --color-lavender-deep: var(--lavender-deep);
+  --color-yellow-sun: var(--yellow-sun);
+  --color-yellow-deep: var(--yellow-deep);
+  --color-cream: var(--cream);
+  --color-ink: var(--ink);
+  --color-paper: var(--paper);
+  --font-display: var(--cn-display);
+  --font-body: var(--cn-body);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+/* Snap removed — sections are content-driven and can exceed 100svh; mandatory/proximity snap was
+   dragging scroll back when a section was taller than the viewport. Sections still feel
+   full-viewport via `min-height: 100svh` on .snap-section. */
+
+body {
+  font-family: var(--cn-body);
+  color: var(--ink);
+  overflow-x: hidden;
+}
+
+.font-display {
+  font-family: var(--cn-display);
+  letter-spacing: 0.02em;
+  line-height: 1.15;
+}
+
+
+/* Halftone dot pattern */
+.bg-halftone {
+  background-image: radial-gradient(currentColor 1.5px, transparent 1.5px);
+  background-size: 14px 14px;
+}
+
+.bg-halftone-lg {
+  background-image: radial-gradient(currentColor 2.5px, transparent 2.5px);
+  background-size: 22px 22px;
+}
+
+/* Checker pattern — smaller on mobile so it still reads */
+.bg-checker {
+  background-image:
+    linear-gradient(45deg, currentColor 25%, transparent 25%),
+    linear-gradient(-45deg, currentColor 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, currentColor 75%),
+    linear-gradient(-45deg, transparent 75%, currentColor 75%);
+  background-size: 18px 18px;
+  background-position: 0 0, 0 9px, 9px -9px, -9px 0;
+}
+
+@media (min-width: 768px) {
+  .bg-checker {
+    background-size: 24px 24px;
+    background-position: 0 0, 0 12px, 12px -12px, -12px 0;
+  }
+}
+
+/* Sticker text outline (chunky cartoon) */
+.text-sticker {
+  -webkit-text-stroke: 2px var(--ink);
+  paint-order: stroke fill;
+  text-shadow:
+    0 4px 0 var(--ink),
+    0 5px 0 rgba(0, 0, 0, 0.15);
+}
+
+@media (min-width: 768px) {
+  .text-sticker {
+    -webkit-text-stroke: 3px var(--ink);
+    text-shadow:
+      0 6px 0 var(--ink),
+      0 7px 0 rgba(0, 0, 0, 0.15);
+  }
+}
+
+.text-sticker-sm {
+  -webkit-text-stroke: 1.5px var(--ink);
+  paint-order: stroke fill;
+  text-shadow: 0 2px 0 var(--ink);
+}
+
+@media (min-width: 768px) {
+  .text-sticker-sm {
+    -webkit-text-stroke: 2px var(--ink);
+    text-shadow: 0 3px 0 var(--ink);
+  }
+}
+
+/* Stacked stripe-shadow text — softer on mobile to avoid eating the layout */
+.text-stripe {
+  -webkit-text-stroke: 2px var(--ink);
+  paint-order: stroke fill;
+  text-shadow:
+    0 4px 0 var(--ink),
+    0 8px 0 var(--pink-hero),
+    0 10px 0 var(--ink),
+    0 14px 0 var(--yellow-sun),
+    0 16px 0 var(--ink);
+}
+
+@media (min-width: 768px) {
+  .text-stripe {
+    -webkit-text-stroke: 4px var(--ink);
+    text-shadow:
+      0 6px 0 var(--ink),
+      0 12px 0 var(--pink-hero),
+      0 14px 0 var(--ink),
+      0 20px 0 var(--yellow-sun),
+      0 22px 0 var(--ink),
+      0 28px 0 var(--lavender),
+      0 30px 0 var(--ink),
+      0 36px 0 var(--blue-sky),
+      0 38px 0 var(--ink);
+  }
+}
+
+.text-stripe-sm {
+  -webkit-text-stroke: 1.5px var(--ink);
+  paint-order: stroke fill;
+  text-shadow:
+    0 3px 0 var(--ink),
+    0 6px 0 var(--pink-hero),
+    0 8px 0 var(--ink);
+}
+
+@media (min-width: 768px) {
+  .text-stripe-sm {
+    -webkit-text-stroke: 3px var(--ink);
+    text-shadow:
+      0 4px 0 var(--ink),
+      0 8px 0 var(--pink-hero),
+      0 10px 0 var(--ink),
+      0 14px 0 var(--yellow-sun),
+      0 16px 0 var(--ink);
+  }
+}
+
+/* Section base — content drives height, viewport is the minimum */
+.snap-section {
+  min-height: 100svh;
+  width: 100%;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Marquee */
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+.animate-marquee {
+  animation: marquee 22s linear infinite;
+}
+
+@keyframes bob {
+  0%, 100% { transform: translateY(0) rotate(-2deg); }
+  50% { transform: translateY(-12px) rotate(2deg); }
+}
+
+.animate-bob {
+  animation: bob 4s ease-in-out infinite;
+}
+
+@keyframes spin-slow {
+  to { transform: rotate(360deg); }
+}
+
+.animate-spin-slow {
+  animation: spin-slow 18s linear infinite;
+}
+
+@keyframes wobble {
+  0%, 100% { transform: rotate(-6deg); }
+  50% { transform: rotate(6deg); }
+}
+
+.animate-wobble {
+  animation: wobble 3s ease-in-out infinite;
+}
+
+/* Sticker shadow */
+.sticker {
+  filter: drop-shadow(3px 4px 0 var(--ink));
+}
+
+@media (min-width: 768px) {
+  .sticker {
+    filter: drop-shadow(4px 6px 0 var(--ink));
+  }
+}
+
+/* Respect reduced motion across all decorative loops */
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee,
+  .animate-bob,
+  .animate-spin-slow,
+  .animate-wobble {
+    animation: none;
+  }
+}

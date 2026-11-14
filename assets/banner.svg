@@ -1,0 +1,166 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 360" width="1280" height="360" role="img" aria-label="Portfolio Template — y2k cute animated banner">
+  <defs>
+    <pattern id="checker" patternUnits="userSpaceOnUse" width="32" height="32">
+      <rect width="32" height="32" fill="#b9d8ff"/>
+      <rect width="16" height="16" fill="#ffffff" opacity="0.5"/>
+      <rect x="16" y="16" width="16" height="16" fill="#ffffff" opacity="0.5"/>
+    </pattern>
+    <pattern id="floorChecker" patternUnits="userSpaceOnUse" width="22" height="22">
+      <rect width="22" height="22" fill="#fff6e3"/>
+      <rect width="11" height="11" fill="#ff6f9c"/>
+      <rect x="11" y="11" width="11" height="11" fill="#ff6f9c"/>
+    </pattern>
+    <filter id="ink" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="4" dy="6" stdDeviation="0" flood-color="#1a1a2e"/>
+    </filter>
+  </defs>
+
+  <!-- sky -->
+  <rect width="1280" height="360" fill="url(#checker)"/>
+
+  <!-- drifting cloud -->
+  <g transform="translate(0,0)">
+    <animateTransform attributeName="transform" type="translate"
+      values="-180,0; 1280,0" dur="22s" repeatCount="indefinite"/>
+    <g transform="translate(120,40) scale(1.1)" filter="url(#ink)">
+      <path d="M30 80 C 10 80 10 55 30 55 C 30 30 70 30 78 50 C 90 30 130 35 132 55 C 160 50 180 70 170 85 C 178 95 158 100 145 95 L 40 95 C 22 100 10 92 30 80 Z"
+        fill="#ffffff" stroke="#1a1a2e" stroke-width="4" stroke-linejoin="round"/>
+    </g>
+  </g>
+
+  <!-- static cloud right -->
+  <g transform="translate(1020,30) scale(0.9)" filter="url(#ink)">
+    <path d="M30 80 C 10 80 10 55 30 55 C 30 30 70 30 78 50 C 90 30 130 35 132 55 C 160 50 180 70 170 85 C 178 95 158 100 145 95 L 40 95 C 22 100 10 92 30 80 Z"
+      fill="#ffffff" stroke="#1a1a2e" stroke-width="4" stroke-linejoin="round"/>
+  </g>
+
+  <!-- wobble star -->
+  <g transform="translate(80,150)">
+    <animateTransform attributeName="transform" type="rotate"
+      values="-12 80 150; 12 80 150; -12 80 150" dur="3s" repeatCount="indefinite" additive="sum"/>
+    <path d="M0 -28 L8 -8 L30 -6 L14 8 L19 30 L0 18 L-19 30 L-14 8 L-30 -6 L-8 -8 Z"
+      fill="#ffd24c" stroke="#1a1a2e" stroke-width="3" stroke-linejoin="round"
+      filter="url(#ink)"/>
+  </g>
+
+  <!-- sparkle right -->
+  <g transform="translate(1180,160)">
+    <animateTransform attributeName="transform" type="scale"
+      values="0.8; 1.2; 0.8" dur="2.4s" repeatCount="indefinite" additive="sum"/>
+    <path d="M0 -22 L4 -4 L22 0 L4 4 L0 22 L-4 4 L-22 0 L-4 -4 Z" fill="#ffffff"/>
+  </g>
+
+  <!-- pink oval glow behind title -->
+  <ellipse cx="640" cy="180" rx="520" ry="100" fill="#ff6f9c" stroke="#1a1a2e" stroke-width="4" opacity="0.75"/>
+
+  <!-- title NUMAN-style stripe stack: layers from back to front -->
+  <g text-anchor="middle" font-family="Impact, 'Arial Black', sans-serif" font-weight="900">
+    <!-- back stripes (shifted down progressively) -->
+    <text x="640" y="240" font-size="148" fill="#1a1a2e">PORTFOLIO</text>
+    <text x="640" y="232" font-size="148" fill="#b9d8ff" stroke="#1a1a2e" stroke-width="2">PORTFOLIO</text>
+    <text x="640" y="224" font-size="148" fill="#1a1a2e">PORTFOLIO</text>
+    <text x="640" y="218" font-size="148" fill="#cdb6ff" stroke="#1a1a2e" stroke-width="2">PORTFOLIO</text>
+    <text x="640" y="210" font-size="148" fill="#1a1a2e">PORTFOLIO</text>
+    <text x="640" y="204" font-size="148" fill="#ffd24c" stroke="#1a1a2e" stroke-width="2">PORTFOLIO</text>
+    <text x="640" y="196" font-size="148" fill="#1a1a2e">PORTFOLIO</text>
+    <text x="640" y="190" font-size="148" fill="#ff6f9c" stroke="#1a1a2e" stroke-width="2">PORTFOLIO</text>
+    <text x="640" y="182" font-size="148" fill="#1a1a2e">PORTFOLIO</text>
+    <!-- top layer (cream fill, thick ink stroke) -->
+    <text x="640" y="176" font-size="148" fill="#fff6e3" stroke="#1a1a2e" stroke-width="5" paint-order="stroke fill">PORTFOLIO</text>
+  </g>
+
+  <!-- subtitle pill -->
+  <g transform="translate(640,270)">
+    <rect x="-180" y="-22" width="360" height="40" rx="20" fill="#1a1a2e" stroke="#1a1a2e" stroke-width="3" filter="url(#ink)"/>
+    <text x="0" y="6" text-anchor="middle"
+      font-family="Impact, 'Arial Black', sans-serif" font-size="20"
+      fill="#ffd24c" letter-spacing="4">
+      TEMPLATE · Y2K · ANIMATED · RESPONSIVE
+    </text>
+  </g>
+
+  <!-- pink floor + checker -->
+  <g>
+    <rect x="0" y="310" width="1280" height="20" fill="#ff6f9c" stroke="#1a1a2e" stroke-width="4"/>
+    <rect x="0" y="330" width="1280" height="30" fill="url(#floorChecker)" stroke="#1a1a2e" stroke-width="4"/>
+  </g>
+
+  <!-- LEFT bobbing daisy character -->
+  <g transform="translate(200,250)">
+    <animateTransform attributeName="transform" type="translate"
+      values="200 250; 200 232; 200 250" dur="3.2s" repeatCount="indefinite"/>
+    <g transform="scale(0.5) translate(-100,-140)">
+      <!-- stand disc -->
+      <ellipse cx="100" cy="260" rx="58" ry="14" fill="#ffd24c" stroke="#1a1a2e" stroke-width="4"/>
+      <!-- legs -->
+      <rect x="80" y="200" width="10" height="50" rx="5" fill="#7fd3f7" stroke="#1a1a2e" stroke-width="3"/>
+      <rect x="110" y="200" width="10" height="50" rx="5" fill="#7fd3f7" stroke="#1a1a2e" stroke-width="3"/>
+      <!-- petals -->
+      <g>
+        <ellipse cx="100" cy="60" rx="22" ry="30" fill="#fff" stroke="#1a1a2e" stroke-width="4"/>
+        <ellipse cx="100" cy="60" rx="22" ry="30" fill="#fff" stroke="#1a1a2e" stroke-width="4" transform="rotate(45 100 100)"/>
+        <ellipse cx="100" cy="60" rx="22" ry="30" fill="#fff" stroke="#1a1a2e" stroke-width="4" transform="rotate(90 100 100)"/>
+        <ellipse cx="100" cy="60" rx="22" ry="30" fill="#fff" stroke="#1a1a2e" stroke-width="4" transform="rotate(135 100 100)"/>
+        <ellipse cx="100" cy="60" rx="22" ry="30" fill="#fff" stroke="#1a1a2e" stroke-width="4" transform="rotate(180 100 100)"/>
+        <ellipse cx="100" cy="60" rx="22" ry="30" fill="#fff" stroke="#1a1a2e" stroke-width="4" transform="rotate(225 100 100)"/>
+        <ellipse cx="100" cy="60" rx="22" ry="30" fill="#fff" stroke="#1a1a2e" stroke-width="4" transform="rotate(270 100 100)"/>
+        <ellipse cx="100" cy="60" rx="22" ry="30" fill="#fff" stroke="#1a1a2e" stroke-width="4" transform="rotate(315 100 100)"/>
+      </g>
+      <!-- face -->
+      <circle cx="100" cy="100" r="36" fill="#ffd24c" stroke="#1a1a2e" stroke-width="4"/>
+      <ellipse cx="88" cy="98" rx="4" ry="6" fill="#1a1a2e"/>
+      <ellipse cx="112" cy="98" rx="4" ry="6" fill="#1a1a2e"/>
+      <path d="M88 112 Q100 122 112 112" fill="none" stroke="#1a1a2e" stroke-width="3" stroke-linecap="round"/>
+      <ellipse cx="84" cy="108" rx="5" ry="3" fill="#ff8fbf" opacity="0.7"/>
+      <ellipse cx="116" cy="108" rx="5" ry="3" fill="#ff8fbf" opacity="0.7"/>
+    </g>
+  </g>
+
+  <!-- RIGHT bobbing mascot blob -->
+  <g transform="translate(1080,250)">
+    <animateTransform attributeName="transform" type="translate"
+      values="1080 250; 1080 234; 1080 250" dur="3s" repeatCount="indefinite" begin="-1.5s"/>
+    <g transform="scale(0.55) translate(-120,-130)">
+      <!-- feet -->
+      <ellipse cx="86" cy="232" rx="28" ry="14" fill="#ff8fbf" stroke="#1a1a2e" stroke-width="4"/>
+      <ellipse cx="154" cy="232" rx="28" ry="14" fill="#ff8fbf" stroke="#1a1a2e" stroke-width="4"/>
+      <!-- body -->
+      <path d="M40 130 C 40 60, 200 60, 200 130 C 200 210, 140 232, 120 232 C 100 232, 40 210, 40 130 Z"
+        fill="#ff8fbf" stroke="#1a1a2e" stroke-width="5" stroke-linejoin="round"/>
+      <!-- belly -->
+      <ellipse cx="120" cy="160" rx="58" ry="62" fill="#ffe1ee" stroke="#1a1a2e" stroke-width="4"/>
+      <!-- cheeks -->
+      <ellipse cx="68" cy="120" rx="14" ry="8" fill="#e23f7a" opacity="0.85"/>
+      <ellipse cx="172" cy="120" rx="14" ry="8" fill="#e23f7a" opacity="0.85"/>
+      <!-- eyes -->
+      <ellipse cx="92" cy="110" rx="18" ry="22" fill="#fff" stroke="#1a1a2e" stroke-width="4"/>
+      <ellipse cx="148" cy="110" rx="18" ry="22" fill="#fff" stroke="#1a1a2e" stroke-width="4"/>
+      <circle cx="95" cy="115" r="8" fill="#1a1a2e"/>
+      <circle cx="151" cy="115" r="8" fill="#1a1a2e"/>
+      <circle cx="98" cy="111" r="3" fill="#fff"/>
+      <circle cx="154" cy="111" r="3" fill="#fff"/>
+      <!-- smile -->
+      <path d="M105 140 Q120 152 135 140" fill="none" stroke="#1a1a2e" stroke-width="4" stroke-linecap="round"/>
+    </g>
+  </g>
+
+  <!-- TC code top-left -->
+  <g transform="translate(28,28)">
+    <rect width="180" height="34" rx="17" fill="#fff6e3" stroke="#1a1a2e" stroke-width="3" filter="url(#ink)"/>
+    <text x="90" y="22" text-anchor="middle"
+      font-family="Impact, 'Arial Black', sans-serif" font-size="14"
+      fill="#1a1a2e" letter-spacing="2">
+      NK-FS/DEV — NO.001
+    </text>
+  </g>
+
+  <!-- 9 style chip top-right -->
+  <g transform="translate(1080,28)">
+    <rect width="170" height="34" rx="17" fill="#ffd24c" stroke="#1a1a2e" stroke-width="3" filter="url(#ink)"/>
+    <text x="85" y="22" text-anchor="middle"
+      font-family="Impact, 'Arial Black', sans-serif" font-size="14"
+      fill="#1a1a2e" letter-spacing="2">
+      ★ 5 SECTIONS
+    </text>
+  </g>
+</svg>
