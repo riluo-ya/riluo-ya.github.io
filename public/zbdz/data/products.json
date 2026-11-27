@@ -1,6 +1,6 @@
 {
   "site": "柔造周边定制 · 商品目录（本地离线版）",
-  "count": 551,
+  "count": 562,
   "categories": [
     {
       "lv1": "亚克力",
@@ -11116,6 +11116,226 @@
         {
           "count": "1",
           "price_yuan": 2.9,
+          "discount": null
+        }
+      ],
+      "vip_price": null,
+      "vip_promotion": "",
+      "price_note": ""
+    },
+    {
+      "id": 1227,
+      "title": "软磁冰箱贴",
+      "category": {
+        "lv1": "更多",
+        "lv2": "更多"
+      },
+      "image": "assets/images/1227.jpg",
+      "price_first": 3.5,
+      "price_tiers": [
+        {
+          "count": 1,
+          "price_yuan": 3.5,
+          "discount": null
+        }
+      ],
+      "vip_price": null,
+      "vip_promotion": "",
+      "price_note": ""
+    },
+    {
+      "id": 1419,
+      "title": "样品包",
+      "category": {
+        "lv1": "更多",
+        "lv2": "更多"
+      },
+      "image": "assets/images/1419.jpg",
+      "price_first": 54.9,
+      "price_tiers": [
+        {
+          "count": 1,
+          "price_yuan": 54.9,
+          "discount": null
+        }
+      ],
+      "vip_price": null,
+      "vip_promotion": "",
+      "price_note": ""
+    },
+    {
+      "id": 1759,
+      "title": "木质吧唧",
+      "category": {
+        "lv1": "木制品",
+        "lv2": "木质片片"
+      },
+      "image": "assets/images/1759.jpg",
+      "price_first": 5.02,
+      "price_tiers": [
+        {
+          "count": 1,
+          "price_yuan": 5.02,
+          "discount": null
+        }
+      ],
+      "vip_price": null,
+      "vip_promotion": "",
+      "price_note": ""
+    },
+    {
+      "id": 2957,
+      "title": "羽毛烫色PVC透卡",
+      "category": {
+        "lv1": "PVC",
+        "lv2": "PVC"
+      },
+      "image": "assets/images/2957.jpg",
+      "price_first": 2.5,
+      "price_tiers": [
+        {
+          "count": 1,
+          "price_yuan": 2.5,
+          "discount": null
+        }
+      ],
+      "vip_price": null,
+      "vip_promotion": "",
+      "price_note": ""
+    },
+    {
+      "id": 2965,
+      "title": "炸毛努努",
+      "category": {
+        "lv1": "纺织品",
+        "lv2": "玩偶"
+      },
+      "image": "assets/images/2965.jpg",
+      "price_first": 36.99,
+      "price_tiers": [
+        {
+          "count": 1,
+          "price_yuan": 36.99,
+          "discount": null
+        }
+      ],
+      "vip_price": null,
+      "vip_promotion": "",
+      "price_note": ""
+    },
+    {
+      "id": 2967,
+      "title": "杜邦袋",
+      "category": {
+        "lv1": "纺织品",
+        "lv2": "帆布包"
+      },
+      "image": "assets/images/2967.jpg",
+      "price_first": 27.5,
+      "price_tiers": [
+        {
+          "count": 1,
+          "price_yuan": 27.5,
+          "discount": null
+        }
+      ],
+      "vip_price": null,
+      "vip_promotion": "",
+      "price_note": ""
+    },
+    {
+      "id": 2971,
+      "title": "襁褓娃衣",
+      "category": {
+        "lv1": "纺织品",
+        "lv2": "玩偶"
+      },
+      "image": "assets/images/2971.jpg",
+      "price_first": 17.99,
+      "price_tiers": [
+        {
+          "count": 1,
+          "price_yuan": 17.99,
+          "discount": null
+        }
+      ],
+      "vip_price": null,
+      "vip_promotion": "",
+      "price_note": ""
+    },
+    {
+      "id": 2973,
+      "title": "白瓷镂空书签",
+      "category": {
+        "lv1": "纸制品",
+        "lv2": "异形纸片"
+      },
+      "image": "assets/images/2973.jpg",
+      "price_first": 1.9,
+      "price_tiers": [
+        {
+          "count": 1,
+          "price_yuan": 1.9,
+          "discount": null
+        }
+      ],
+      "vip_price": null,
+      "vip_promotion": "",
+      "price_note": ""
+    },
+    {
+      "id": 2977,
+      "title": "pvc分隔页",
+      "category": {
+        "lv1": "PVC",
+        "lv2": "PVC"
+      },
+      "image": "assets/images/2977.jpg",
+      "price_first": 4.9,
+      "price_tiers": [
+        {
+          "count": 1,
+          "price_yuan": 4.9,
+          "discount": null
+        }
+      ],
+      "vip_price": null,
+      "vip_promotion": "",
+      "price_note": ""
+    },
+    {
+      "id": 2979,
+      "title": "自定义pvc分隔页",
+      "category": {
+        "lv1": "PVC",
+        "lv2": "PVC"
+      },
+      "image": "assets/images/2979.jpg",
+      "price_first": 1.26,
+      "price_tiers": [
+        {
+          "count": 1,
+          "price_yuan": 1.26,
+          "discount": null
+        }
+      ],
+      "vip_price": null,
+      "vip_promotion": "",
+      "price_note": ""
+    },
+    {
+      "id": 2985,
+      "title": "碎钻镂空书签",
+      "category": {
+        "lv1": "纸制品",
+        "lv2": "异形纸片"
+      },
+      "image": "assets/images/2985.jpg",
+      "price_first": 1.9,
+      "price_tiers": [
+        {
+          "count": 1,
+          "price_yuan": 1.9,
           "discount": null
         }
       ],
