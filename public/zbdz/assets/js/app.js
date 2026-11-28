@@ -6,7 +6,8 @@
  *  - 价格写作「¥1.13元」，分类名以淡灰小方框贴在价格一旁。
  *  - 一级 / 二级分类分成两层，视觉上明确从属关系。
  *  - 一旦使用搜索，就忽略当前分类，在全部商品里搜。
- *  - 图片走 jsDelivr CDN，加载中显示骨架动画，失败回退本地、再失败回退文字。
+ *  - 图片走 jsDelivr CDN（主用 gcore 加速节点 → 官方节点 → 本地兜底），
+ *    加载中显示骨架动画，全部失败再退回商品名文字块。
  *  - image 为空的商品不引用图片：有 image_text 就渲染成纯文字海报（不复刻品牌），
  *    否则退回商品名文字块。「自定义亚克力」的原图是带品牌 logo 的宣传图，
  *    现已改为不含品牌名的文字版。
@@ -20,7 +21,12 @@
   "use strict";
 
   var USE_CDN = true;
-  var CDN_BASE = "https://cdn.jsdelivr.net/gh/riluo-ya/blog@main/zbdz/assets/images/";
+  // 图片 CDN：主用 gcore 加速节点（国内更快），失败可回退官方节点，再回退本地。
+  // 源仓库就是本站仓库，路径与 public/zbdz/assets/images 一一对应。
+  var CDN_HOSTS = [
+    "https://gcore.jsdelivr.net/gh/riluo-ya/riluo-ya.github.io@main/public/zbdz/assets/images/",
+    "https://cdn.jsdelivr.net/gh/riluo-ya/riluo-ya.github.io@main/public/zbdz/assets/images/"
+  ];
   var PAGE_SIZE = 48;
   var IMG_W = 600, IMG_H = 600;
 
@@ -65,19 +71,24 @@
   };
 
   window.imgFallback = function (el) {
-    if (el.getAttribute("data-failed")) {   // 本地也失败了，换成文字占位
-      var box = el.parentNode;
-      if (box) box.innerHTML = textPlaceholder(el.getAttribute("alt"));
+    // 回退顺序：gcore → 官方 jsDelivr → 本地 → 文字占位
+    var cdnRaw = el.getAttribute("data-cdn") || "";
+    var candidates = cdnRaw ? cdnRaw.split("|").filter(Boolean) : [];
+    if (candidates.length) {
+      var next = candidates.shift();
+      el.setAttribute("data-cdn", candidates.join("|"));
+      el.src = next;                        // 试下一个 CDN 节点
       return;
     }
-    el.setAttribute("data-failed", "1");
     var local = el.getAttribute("data-local");
-    if (local) {
-      el.src = local;                       // 回退本地，onload 仍会走 imgDone
-    } else {
-      var b = el.parentNode;
-      if (b) b.innerHTML = textPlaceholder(el.getAttribute("alt"));
+    if (local && !el.getAttribute("data-local-tried")) {
+      el.setAttribute("data-local-tried", "1");
+      el.src = local;                       // CDN 全失败，回退本地
+      return;
     }
+    // 本地也失败，换成文字占位
+    var box = el.parentNode;
+    if (box) box.innerHTML = textPlaceholder(el.getAttribute("alt"));
   };
 
   /* 图片缺失时用商品名做文字块，带淡入动画，不会是光秃秃的白框 */
@@ -117,7 +128,11 @@
       attrs = 'src="' + escapeHtml(src) + '"';
     } else {
       var file = src.split("/").pop();
-      attrs = 'src="' + escapeHtml(CDN_BASE + file) + '" data-local="' + escapeHtml(src) + '"';
+      // data-cdn：按优先级排列的 CDN 候选地址（用 | 分隔），data-local 为本地兜底
+      var cdnUrls = CDN_HOSTS.map(function (h) { return h + file; });
+      attrs = 'src="' + escapeHtml(cdnUrls[0]) + '"' +
+        ' data-cdn="' + escapeHtml(cdnUrls.slice(1).join("|")) + '"' +
+        ' data-local="' + escapeHtml(src) + '"';
     }
     return '<div class="img-skeleton" aria-hidden="true"><span class="sk-ico">🖼</span></div>' +
       '<img class="card-photo" ' + attrs +
