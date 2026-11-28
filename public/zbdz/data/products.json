@@ -1,6 +1,6 @@
 {
   "site": "柔造周边定制 · 商品目录（本地离线版）",
-  "count": 562,
+  "count": 571,
   "categories": [
     {
       "lv1": "亚克力",
@@ -11336,6 +11336,180 @@
         {
           "count": 1,
           "price_yuan": 1.9,
+          "discount": null
+        }
+      ],
+      "vip_price": null,
+      "vip_promotion": "",
+      "price_note": ""
+    },
+    {
+      "id": 2451,
+      "title": "大春联（不含福字）",
+      "category": {
+        "lv1": "纸制品",
+        "lv2": "新年制品"
+      },
+      "image": "assets/images/2451.jpg",
+      "price_first": 14.9,
+      "price_tiers": [
+        {
+          "count": 1,
+          "price_yuan": 14.9,
+          "discount": null
+        }
+      ],
+      "vip_price": null,
+      "vip_promotion": "",
+      "price_note": ""
+    },
+    {
+      "id": 2453,
+      "title": "小春联（不含福字）",
+      "category": {
+        "lv1": "纸制品",
+        "lv2": "新年制品"
+      },
+      "image": "assets/images/2453.jpg",
+      "price_first": 5.9,
+      "price_tiers": [
+        {
+          "count": 1,
+          "price_yuan": 5.9,
+          "discount": null
+        }
+      ],
+      "vip_price": null,
+      "vip_promotion": "",
+      "price_note": ""
+    },
+    {
+      "id": 2455,
+      "title": "新年福字（一套2张）",
+      "category": {
+        "lv1": "纸制品",
+        "lv2": "新年制品"
+      },
+      "image": "assets/images/2455.jpg",
+      "price_first": 6.9,
+      "price_tiers": [
+        {
+          "count": 1,
+          "price_yuan": 6.9,
+          "discount": null
+        }
+      ],
+      "vip_price": null,
+      "vip_promotion": "",
+      "price_note": ""
+    },
+    {
+      "id": 2981,
+      "title": "长发努努",
+      "category": {
+        "lv1": "纺织品",
+        "lv2": "玩偶"
+      },
+      "image": "assets/images/2981.jpg",
+      "price_first": 39.99,
+      "price_tiers": [
+        {
+          "count": 1,
+          "price_yuan": 39.99,
+          "discount": null
+        }
+      ],
+      "vip_price": null,
+      "vip_promotion": "",
+      "price_note": ""
+    },
+    {
+      "id": 2983,
+      "title": "不织布文字挂件",
+      "category": {
+        "lv1": "纺织品",
+        "lv2": "其它纺织品"
+      },
+      "image": "assets/images/2983.jpg",
+      "price_first": null,
+      "price_tiers": [],
+      "vip_price": null,
+      "vip_promotion": "",
+      "price_note": "按实际内容计费，价格以实际为准"
+    },
+    {
+      "id": 2987,
+      "title": "自定义镂空镭射明信片",
+      "category": {
+        "lv1": "纸制品",
+        "lv2": "明信片"
+      },
+      "image": "assets/images/2987.jpg",
+      "price_first": 2.9,
+      "price_tiers": [
+        {
+          "count": 1,
+          "price_yuan": 2.9,
+          "discount": null
+        }
+      ],
+      "vip_price": null,
+      "vip_promotion": "",
+      "price_note": ""
+    },
+    {
+      "id": 2989,
+      "title": "花卉镂空镭射明信片",
+      "category": {
+        "lv1": "纸制品",
+        "lv2": "明信片"
+      },
+      "image": "assets/images/2989.jpg",
+      "price_first": 2.9,
+      "price_tiers": [
+        {
+          "count": 1,
+          "price_yuan": 2.9,
+          "discount": null
+        }
+      ],
+      "vip_price": null,
+      "vip_promotion": "",
+      "price_note": ""
+    },
+    {
+      "id": 2997,
+      "title": "杜邦零钱包",
+      "category": {
+        "lv1": "纺织品",
+        "lv2": "帆布包"
+      },
+      "image": "assets/images/2997.jpg",
+      "price_first": 9.8,
+      "price_tiers": [
+        {
+          "count": 1,
+          "price_yuan": 9.8,
+          "discount": null
+        }
+      ],
+      "vip_price": null,
+      "vip_promotion": "",
+      "price_note": ""
+    },
+    {
+      "id": 2999,
+      "title": "杜邦耳机包",
+      "category": {
+        "lv1": "纺织品",
+        "lv2": "帆布包"
+      },
+      "image": "assets/images/2999.jpg",
+      "price_first": 9.4,
+      "price_tiers": [
+        {
+          "count": 1,
+          "price_yuan": 9.4,
           "discount": null
         }
       ],
