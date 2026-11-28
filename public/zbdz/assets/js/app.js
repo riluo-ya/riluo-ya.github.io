@@ -40,6 +40,7 @@
   var searchInput = document.getElementById("search");
   var moreWrap = document.getElementById("moreWrap");
   var moreBtn = document.getElementById("moreBtn");
+  var clearCacheBtn = document.getElementById("clearCacheBtn");
 
   function yuan(v) {
     if (v === null || v === undefined || v === "") return null;
@@ -126,9 +127,12 @@
       ' onload="imgDone(this)" onerror="imgFallback(this)">';
   }
 
-  function loadData() {
-    // 加时间戳绕过浏览器/网关缓存，确保商品更新后立即生效
-    return fetch("data/products.json?t=" + Date.now(), { cache: "no-store" })
+  function loadData(force) {
+    // 加时间戳绕过浏览器/网关缓存，确保商品更新后立即生效。
+    // force=true 时额外用 reload 模式，彻底丢弃 HTTP 缓存重新下载。
+    var init = { cache: force ? "reload" : "no-store" };
+    var url = "data/products.json?t=" + Date.now() + (force ? "&force=1" : "");
+    return fetch(url, init)
       .then(function (r) {
         if (!r.ok) throw new Error("products.json 读取失败 (" + r.status + ")");
         return r.json();
@@ -309,6 +313,61 @@
     moreBtn.addEventListener("click", function () {
       shown += PAGE_SIZE;
       renderGrid(false);
+    });
+  }
+
+  /* ---------- 清除缓存：丢弃本地缓存并强制重新下载数据 ----------
+     做三件事：
+       1) 清空 Cache Storage（Cache API 里所有缓存）；
+       2) 清理本页可能用到的 localStorage / sessionStorage 缓存键；
+       3) 用 reload 模式强制重新拉取 products.json，成功后原地重新渲染。
+     按钮给出「清理中 → 已更新」的短暂反馈，不打断当前浏览位置。 */
+  function clearLocalCaches() {
+    var jobs = [];
+    // 1) Cache Storage
+    if (window.caches && typeof caches.keys === "function") {
+      jobs.push(caches.keys().then(function (keys) {
+        return Promise.all(keys.map(function (k) { return caches.delete(k); }));
+      }).catch(function () {}));
+    }
+    // 2) 本地存储：只清理与本页数据相关的键，避免误伤其他站点数据
+    var keys = ["products.json", "zbdz_products", "zbdz_data", "catalogProducts"];
+    [window.localStorage, window.sessionStorage].forEach(function (store) {
+      try {
+        keys.forEach(function (k) { store.removeItem(k); });
+      } catch (e) {}
+    });
+    return Promise.all(jobs);
+  }
+
+  if (clearCacheBtn) {
+    clearCacheBtn.addEventListener("click", function () {
+      if (clearCacheBtn.disabled) return;
+      var original = "清除缓存";
+      clearCacheBtn.disabled = true;
+      clearCacheBtn.textContent = "清理中…";
+      clearCacheBtn.classList.remove("is-done");
+
+      clearLocalCaches().then(function () {
+        return loadData(true);   // force：绕过 HTTP 缓存重新下载
+      }).then(function (data) {
+        DATA = data;
+        document.getElementById("subtitle").textContent =
+          "当前 · 共 " + DATA.count + " 件商品";
+        // 保留当前的搜索/分类状态，重新渲染分类与列表
+        renderAll();
+        clearCacheBtn.textContent = "已更新 ✓";
+        clearCacheBtn.classList.add("is-done");
+        setTimeout(function () {
+          clearCacheBtn.textContent = original;
+          clearCacheBtn.classList.remove("is-done");
+          clearCacheBtn.disabled = false;
+        }, 1600);
+      }).catch(function (e) {
+        clearCacheBtn.textContent = "清理失败，重试";
+        clearCacheBtn.disabled = false;
+        setTimeout(function () { clearCacheBtn.textContent = original; }, 2000);
+      });
     });
   }
 
