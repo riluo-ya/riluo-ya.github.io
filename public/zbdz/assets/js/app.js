@@ -127,7 +127,8 @@
   }
 
   function loadData() {
-    return fetch("data/products.json")
+    // 加时间戳绕过浏览器/网关缓存，确保商品更新后立即生效
+    return fetch("data/products.json?t=" + Date.now(), { cache: "no-store" })
       .then(function (r) {
         if (!r.ok) throw new Error("products.json 读取失败 (" + r.status + ")");
         return r.json();
