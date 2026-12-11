@@ -114,7 +114,7 @@
         '<div class="dv-price">' + esc(note || "询价") + '</div>';
       return;
     }
-    box.innerHTML = '<div class="dv-price-label">单价（1-10 件）</div>' +
+    box.innerHTML = '<div class="dv-price-label">单价</div>' +
       '<div class="dv-price"><span class="yen">¥</span>' + perY +
       '<span class="dv-price-unit">元 / ' + esc(detail.unit || "件") + '</span></div>' +
       '<div class="dv-price-note">价格随规格与选配变化，以实际下单为准</div>';
