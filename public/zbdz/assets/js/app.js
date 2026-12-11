@@ -236,7 +236,7 @@
 
   function cardHtml(p, n) {
     return (
-      '<article class="card" style="--i:' + (n % 12) + '">' +
+      '<article class="card" data-id="' + p.id + '" style="--i:' + (n % 12) + '">' +
         '<div class="card-img">' + imgTag(p) + "</div>" +
         '<div class="card-body">' +
           '<div class="card-title">' + escapeHtml(p.title) + "</div>" +
@@ -386,8 +386,24 @@
     });
   }
 
+  // 点击商品卡片 → 打开详情弹窗（事件委托，兼容「加载更多」动态追加的卡片）
+  if (grid) {
+    grid.addEventListener("click", function (e) {
+      var card = e.target.closest ? e.target.closest(".card[data-id]") : null;
+      if (!card) return;
+      var id = parseInt(card.getAttribute("data-id"), 10);
+      if (id && typeof window.openProductDetail === "function") {
+        window.openProductDetail(id);
+      }
+    });
+  }
+
   loadData().then(function (data) {
     DATA = data;
+    // 暴露基础数据给详情模块（标题 / 分类 / 起价）
+    var byId = {};
+    (DATA.products || []).forEach(function (p) { byId[p.id] = p; });
+    window.CatalogData = { products: DATA.products, byId: byId };
     document.getElementById("subtitle").textContent =
       "当前 · 共 " + DATA.count + " 件商品";
     hideBoot(function () { renderAll(); });

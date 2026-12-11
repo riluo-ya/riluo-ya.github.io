@@ -82,10 +82,21 @@
 
   <noscript><div class="boot-noscript">需要启用 JavaScript 才能查看商品目录。</div></noscript>
 
+  <!-- ===== 商品详情弹窗 ===== -->
+  <div class="detail-overlay" id="detailOverlay" hidden>
+    <div class="detail-modal" role="dialog" aria-modal="true" aria-label="商品详情">
+      <button type="button" class="detail-close" id="detailClose" aria-label="关闭">×</button>
+      <div class="detail-body" id="detailBody">
+        <div class="detail-loading" id="detailLoading"><span class="boot-spin" aria-hidden="true"></span> 正在加载详情…</div>
+      </div>
+    </div>
+  </div>
+
   <footer class="site-footer">
     <p>本页面为手动整理的商品目录，图片与价格仅供参考；价格以实际下单为准。</p>
   </footer>
 
-  <script src="assets/js/app.js?v=4"></script>
+  <script src="assets/js/app.js?v=5"></script>
+  <script src="assets/js/detail.js?v=1"></script>
 </body>
 </html>

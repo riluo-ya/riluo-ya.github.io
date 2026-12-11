@@ -1,6 +1,6 @@
 {
   "site": "柔造周边定制 · 商品目录（本地离线版）",
-  "count": 571,
+  "count": 588,
   "categories": [
     {
       "lv1": "亚克力",
@@ -11510,6 +11510,346 @@
         {
           "count": 1,
           "price_yuan": 9.4,
+          "discount": null
+        }
+      ],
+      "vip_price": null,
+      "vip_promotion": "",
+      "price_note": ""
+    },
+    {
+      "id": 2969,
+      "title": "珠光镂空书签",
+      "category": {
+        "lv1": "纸制品",
+        "lv2": "异形纸片"
+      },
+      "image": "assets/images/2969.jpg",
+      "price_first": 1.7,
+      "price_tiers": [
+        {
+          "count": 1,
+          "price_yuan": 1.7,
+          "discount": null
+        }
+      ],
+      "vip_price": null,
+      "vip_promotion": "",
+      "price_note": ""
+    },
+    {
+      "id": 2991,
+      "title": "纸袋",
+      "category": {
+        "lv1": "纸制品",
+        "lv2": "其他"
+      },
+      "image": "assets/images/2991.jpg",
+      "price_first": 1.9,
+      "price_tiers": [
+        {
+          "count": 1,
+          "price_yuan": 1.9,
+          "discount": null
+        }
+      ],
+      "vip_price": null,
+      "vip_promotion": "",
+      "price_note": ""
+    },
+    {
+      "id": 2995,
+      "title": "木质镂空挂件",
+      "category": {
+        "lv1": "木制品",
+        "lv2": "木质钥匙扣"
+      },
+      "image": "assets/images/2995.jpg",
+      "price_first": 4.9,
+      "price_tiers": [
+        {
+          "count": 1,
+          "price_yuan": 4.9,
+          "discount": null
+        }
+      ],
+      "vip_price": null,
+      "vip_promotion": "",
+      "price_note": ""
+    },
+    {
+      "id": 3001,
+      "title": "全切镭射贴纸",
+      "category": {
+        "lv1": "贴纸",
+        "lv2": "全切贴纸"
+      },
+      "image": "assets/images/3001.jpg",
+      "price_first": 0.26,
+      "price_tiers": [
+        {
+          "count": 1,
+          "price_yuan": 0.26,
+          "discount": null
+        }
+      ],
+      "vip_price": null,
+      "vip_promotion": "",
+      "price_note": ""
+    },
+    {
+      "id": 3003,
+      "title": "蝴蝶镭射贴纸",
+      "category": {
+        "lv1": "贴纸",
+        "lv2": "全切贴纸"
+      },
+      "image": "assets/images/3003.jpg",
+      "price_first": 0.79,
+      "price_tiers": [
+        {
+          "count": 1,
+          "price_yuan": 0.79,
+          "discount": null
+        }
+      ],
+      "vip_price": null,
+      "vip_promotion": "",
+      "price_note": ""
+    },
+    {
+      "id": 3007,
+      "title": "硫酸纸分隔页",
+      "category": {
+        "lv1": "纸制品",
+        "lv2": "其他"
+      },
+      "image": "assets/images/3007.jpg",
+      "price_first": 0.89,
+      "price_tiers": [
+        {
+          "count": 1,
+          "price_yuan": 0.89,
+          "discount": null
+        }
+      ],
+      "vip_price": null,
+      "vip_promotion": "",
+      "price_note": ""
+    },
+    {
+      "id": 3011,
+      "title": "蛇系列镭射贴纸",
+      "category": {
+        "lv1": "贴纸",
+        "lv2": "全切贴纸"
+      },
+      "image": "assets/images/3011.jpg",
+      "price_first": 0.79,
+      "price_tiers": [
+        {
+          "count": 1,
+          "price_yuan": 0.79,
+          "discount": null
+        }
+      ],
+      "vip_price": null,
+      "vip_promotion": "",
+      "price_note": ""
+    },
+    {
+      "id": 3013,
+      "title": "棉卡纸拍立得",
+      "category": {
+        "lv1": "纸制品",
+        "lv2": "拍立得"
+      },
+      "image": "assets/images/3013.jpg",
+      "price_first": 0.9,
+      "price_tiers": [
+        {
+          "count": 1,
+          "price_yuan": 0.9,
+          "discount": null
+        }
+      ],
+      "vip_price": null,
+      "vip_promotion": "",
+      "price_note": ""
+    },
+    {
+      "id": 3017,
+      "title": "自定义硫酸纸分隔页",
+      "category": {
+        "lv1": "纸制品",
+        "lv2": "异形纸片"
+      },
+      "image": "assets/images/3017.jpg",
+      "price_first": 0.34,
+      "price_tiers": [
+        {
+          "count": 1,
+          "price_yuan": 0.34,
+          "discount": null
+        }
+      ],
+      "vip_price": null,
+      "vip_promotion": "",
+      "price_note": ""
+    },
+    {
+      "id": 3025,
+      "title": "屏风镂空折页",
+      "category": {
+        "lv1": "纸制品",
+        "lv2": "折页"
+      },
+      "image": "assets/images/3025.jpg",
+      "price_first": 3.8,
+      "price_tiers": [
+        {
+          "count": 1,
+          "price_yuan": 3.8,
+          "discount": null
+        }
+      ],
+      "vip_price": null,
+      "vip_promotion": "",
+      "price_note": ""
+    },
+    {
+      "id": 3027,
+      "title": "云母板镂空玉佩挂件",
+      "category": {
+        "lv1": "亚克力",
+        "lv2": "亚克力挂件"
+      },
+      "image": "assets/images/3027.jpg",
+      "price_first": 7.99,
+      "price_tiers": [
+        {
+          "count": 1,
+          "price_yuan": 7.99,
+          "discount": null
+        }
+      ],
+      "vip_price": null,
+      "vip_promotion": "",
+      "price_note": ""
+    },
+    {
+      "id": 3029,
+      "title": "黄绿色实色板钥匙扣",
+      "category": {
+        "lv1": "亚克力",
+        "lv2": "亚克力钥匙扣"
+      },
+      "image": "assets/images/3029.jpg",
+      "price_first": 1.57,
+      "price_tiers": [
+        {
+          "count": 1,
+          "price_yuan": 1.57,
+          "discount": null
+        }
+      ],
+      "vip_price": null,
+      "vip_promotion": "",
+      "price_note": ""
+    },
+    {
+      "id": 3031,
+      "title": "黄色实色板钥匙扣",
+      "category": {
+        "lv1": "亚克力",
+        "lv2": "亚克力钥匙扣"
+      },
+      "image": "assets/images/3031.jpg",
+      "price_first": 1.57,
+      "price_tiers": [
+        {
+          "count": 1,
+          "price_yuan": 1.57,
+          "discount": null
+        }
+      ],
+      "vip_price": null,
+      "vip_promotion": "",
+      "price_note": ""
+    },
+    {
+      "id": 3033,
+      "title": "橙色实色板钥匙扣",
+      "category": {
+        "lv1": "亚克力",
+        "lv2": "亚克力钥匙扣"
+      },
+      "image": "assets/images/3033.jpg",
+      "price_first": 1.57,
+      "price_tiers": [
+        {
+          "count": 1,
+          "price_yuan": 1.57,
+          "discount": null
+        }
+      ],
+      "vip_price": null,
+      "vip_promotion": "",
+      "price_note": ""
+    },
+    {
+      "id": 3035,
+      "title": "绿色磨砂板钥匙扣",
+      "category": {
+        "lv1": "亚克力",
+        "lv2": "亚克力钥匙扣"
+      },
+      "image": "assets/images/3035.jpg",
+      "price_first": 1.57,
+      "price_tiers": [
+        {
+          "count": 1,
+          "price_yuan": 1.57,
+          "discount": null
+        }
+      ],
+      "vip_price": null,
+      "vip_promotion": "",
+      "price_note": ""
+    },
+    {
+      "id": 3037,
+      "title": "白色磨砂板钥匙扣",
+      "category": {
+        "lv1": "亚克力",
+        "lv2": "亚克力钥匙扣"
+      },
+      "image": "assets/images/3037.jpg",
+      "price_first": 1.57,
+      "price_tiers": [
+        {
+          "count": 1,
+          "price_yuan": 1.57,
+          "discount": null
+        }
+      ],
+      "vip_price": null,
+      "vip_promotion": "",
+      "price_note": ""
+    },
+    {
+      "id": 3039,
+      "title": "透明磨砂板钥匙扣",
+      "category": {
+        "lv1": "亚克力",
+        "lv2": "亚克力钥匙扣"
+      },
+      "image": "assets/images/3039.jpg",
+      "price_first": 1.54,
+      "price_tiers": [
+        {
+          "count": 1,
+          "price_yuan": 1.54,
           "discount": null
         }
       ],
