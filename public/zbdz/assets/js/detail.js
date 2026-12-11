@@ -1,6 +1,7 @@
-/* 商品详情弹窗 · 规格 / 选配 / 图片 / 价格
- * 点击列表卡片后按需加载 data/details/{id}.json，渲染接近柔造官网的选择体验。
- * 依赖页面里 window.CatalogData（由 app.js 暴露商品基础数据）。
+/* 商品详情弹窗 · 规格 / 选配 / 图片 / 单价
+ * 点击卡片后按需加载 data/details/{id}.json。
+ * 规则：无视频；只显示单件价格（1-10 档），无阶梯价、无数量选择、无购物车。
+ * 依赖 window.CatalogData（由 app.js 暴露）。
  */
 (function () {
   "use strict";
@@ -11,8 +12,7 @@
   var currentId = null;
   var detail = null;      // 当前商品详情
   var selection = [];     // 每个规格维度选中的 val_id
-  var selectedAcc = {};   // 选中的配件 {accId: {name, price?}}
-  var qty = 1;
+  var selectedAcc = {};   // 选中的配件 {accId: {...}}
   var mainImgIndex = 0;
 
   function esc(s) {
@@ -27,10 +27,9 @@
   }
 
   /* 由选中的规格组合找到对应 SKU 的价格（分）。
-     匹配规则：SKU.attributes 的 val_id 集合与 selection 完全一致。 */
+     价格即 1-10 档单价，不做任何阶梯/数量计算。 */
   function findSkuPrice() {
     if (!detail || !detail.skus || !detail.skus.length) return null;
-    // 若所有维度都已选（或没有维度），精确匹配
     var need = selection.filter(function (x) { return x != null; });
     for (var i = 0; i < detail.skus.length; i++) {
       var v = detail.skus[i].v || [];
@@ -44,7 +43,7 @@
     return null;
   }
 
-  /* 判断某个规格值在当前已选条件下是否可选（存在包含该值的 SKU）。*/
+  /* 规格值在当前已选条件下是否可选 */
   function isValueAvailable(attrIdx, valId) {
     if (!detail || !detail.skus || !detail.skus.length) return true;
     var others = [];
@@ -63,7 +62,7 @@
     return false;
   }
 
-  /* 当前维度可选的最低价（用于选项角标） */
+  /* 规格值对应的最低单价（用于选项角标） */
   function valueMinPrice(attrIdx, valId) {
     if (!detail || !detail.skus || !detail.skus.length) return null;
     var others = [];
@@ -83,21 +82,21 @@
     return best;
   }
 
-  /* 选配加价：柔造配件图里部分带 price 字段（分），没有则视为 0 */
+  /* 选配加价：带 price 字段（分），没有则视为 0 */
   function accPrice(acc) {
-    var p = acc.price;
+    var p = acc && acc.price;
     if (p == null) return 0;
     var n = Number(p);
     return isNaN(n) ? 0 : n;
   }
 
-  function totalPerUnit() {
+  function unitPrice() {
     var base = findSkuPrice();
     if (base == null) {
-      // 没有 SKU 或还没选全，退回到商品起价
       var p = window.CatalogData && window.CatalogData.byId && window.CatalogData.byId[currentId];
-      base = (p && p.price_first != null) ? Math.round(Number(p.price_first) * 100) : 0;
+      base = (p && p.price_first != null) ? Math.round(Number(p.price_first) * 100) : null;
     }
+    if (base == null) return null;
     var extra = 0;
     Object.keys(selectedAcc).forEach(function (k) { extra += accPrice(selectedAcc[k]); });
     return base + extra;
@@ -105,19 +104,20 @@
 
   function renderPrice() {
     var box = body.querySelector(".dv-price-box");
-    var total = body.querySelector(".dv-total-price");
-    var per = totalPerUnit();
+    if (!box) return;
+    var per = unitPrice();
     var perY = yuan(per);
-    if (box) {
-      box.innerHTML = '<div class="dv-price-label">单价</div>' +
-        '<div class="dv-price"><span class="yen">¥</span>' + (perY || "--") +
-        '<span class="dv-price-unit">元 / ' + esc(detail.unit || "件") + '</span></div>' +
-        '<div class="dv-price-note">价格随规格与选配变化，以下单页为准</div>';
+    if (perY == null) {
+      var base = window.CatalogData && window.CatalogData.byId && window.CatalogData.byId[currentId];
+      var note = base && base.price_note;
+      box.innerHTML = '<div class="dv-price-label">价格</div>' +
+        '<div class="dv-price">' + esc(note || "询价") + '</div>';
+      return;
     }
-    if (total) {
-      var sum = yuan(per * qty);
-      total.innerHTML = '<span class="yen">¥</span>' + (sum || "--");
-    }
+    box.innerHTML = '<div class="dv-price-label">单价（1-10 件）</div>' +
+      '<div class="dv-price"><span class="yen">¥</span>' + perY +
+      '<span class="dv-price-unit">元 / ' + esc(detail.unit || "件") + '</span></div>' +
+      '<div class="dv-price-note">价格随规格与选配变化，以实际下单为准</div>';
   }
 
   function renderMainImage() {
@@ -125,9 +125,7 @@
     if (!wrap || !detail.banners || !detail.banners.length) return;
     var b = detail.banners[mainImgIndex] || detail.banners[0];
     var url = b.url || b.cover || "";
-    var isVideo = b.type === "video" || (!b.url && b.cover);
-    wrap.innerHTML = '<img class="dv-main-img" src="' + esc(url) + '" alt="' + esc(b.name || detail.title) + '">' +
-      (isVideo ? '<span class="dv-video-tag">视频展示 · 封面</span>' : '');
+    wrap.innerHTML = '<img class="dv-main-img" src="' + esc(url) + '" alt="' + esc(b.name || detail.title) + '">';
     Array.prototype.forEach.call(body.querySelectorAll(".dv-thumb"), function (t, i) {
       t.classList.toggle("active", i === mainImgIndex);
     });
@@ -143,11 +141,9 @@
     }
     var thumbs = banners.map(function (b, i) {
       var img = b.url || b.cover || "";
-      var isVideo = b.type === "video" || (!b.url && b.cover);
       return '<button type="button" class="dv-thumb' + (i === 0 ? " active" : "") +
         '" data-idx="' + i + '" title="' + esc(b.name || "") + '">' +
-        '<img src="' + esc(img) + '" alt="">' +
-        (isVideo ? '<span class="dv-play">▶</span>' : '') + '</button>';
+        '<img src="' + esc(img) + '" alt=""></button>';
     }).join("");
     left.innerHTML = '<div class="dv-main-wrap"></div><div class="dv-thumbs">' + thumbs + '</div>';
     renderMainImage();
@@ -174,7 +170,7 @@
         var sel = selection[ai] === v.id;
         var avail = isValueAvailable(ai, v.id);
         var mp = valueMinPrice(ai, v.id);
-        var img = (v.thumb && v.thumb.url) || v.video_cover && v.video_cover.url || "";
+        var img = (v.thumb && (v.thumb.url || v.thumb)) || "";
         var cls = "dv-opt" + (sel ? " selected" : "") + (avail ? "" : " disabled");
         html += '<button type="button" class="' + cls + '" data-ai="' + ai + '" data-vid="' + v.id + '"' + (avail ? "" : " disabled") + '>' +
           (img ? '<img src="' + esc(img) + '" alt="">' : '') +
@@ -206,14 +202,15 @@
       return;
     }
     var html = '<div class="dv-section"><div class="dv-section-title"><span class="dv-idx">2</span>选配配件（可多选）</div>';
-    accs.forEach(function (cat, ci) {
+    accs.forEach(function (cat) {
       html += '<div class="dv-acc-cat"><div class="dv-acc-cat-name">' + esc(cat.cat) + '</div><div class="dv-acc-items">';
       (cat.items || []).forEach(function (it) {
         var sel = !!selectedAcc[it.id];
+        var thumb = it.thumb && (it.thumb.url || it.thumb) || "";
         html += '<button type="button" class="dv-acc' + (sel ? " selected" : "") +
           '" data-aid="' + it.id + '" title="' + esc(it.name) + '">' +
           '<span class="dv-acc-check">✓</span>' +
-          (it.thumb ? '<img src="' + esc(it.thumb) + '" alt="">' : '') +
+          (thumb ? '<img src="' + esc(thumb) + '" alt="">' : '') +
           '<span class="dv-acc-name">' + esc(it.name) + '</span></button>';
       });
       html += '</div></div>';
@@ -222,12 +219,11 @@
     host.innerHTML = html;
     Array.prototype.forEach.call(host.querySelectorAll(".dv-acc"), function (btn) {
       btn.addEventListener("click", function () {
-        var aid = parseInt(btn.getAttribute("data-aid"), 10);
-        // 从数据里找回配件对象
+        var aid = btn.getAttribute("data-aid");
         var found = null;
         (detail.accessories || []).some(function (cat) {
           return (cat.items || []).some(function (it) {
-            if (it.id === aid) { found = it; return true; }
+            if (String(it.id) === String(aid)) { found = it; return true; }
             return false;
           });
         });
@@ -236,36 +232,6 @@
         renderAccessories();
         renderPrice();
       });
-    });
-  }
-
-  function renderFooter() {
-    var host = body.querySelector(".dv-footer-area");
-    if (!host) return;
-    host.innerHTML =
-      '<div class="dv-footer">' +
-        '<div class="dv-total"><div class="dv-total-label">合计（' + qty + ' ' + esc(detail.unit || "件") + '）</div>' +
-        '<div class="dv-total-price"></div></div>' +
-        '<div class="dv-qty"><button type="button" data-act="minus">−</button>' +
-        '<input type="number" min="1" value="' + qty + '" id="dvQtyInput">' +
-        '<button type="button" data-act="plus">+</button></div>' +
-        '<button type="button" class="dv-cart-btn" data-act="cart">加入购物车</button>' +
-      '</div>';
-    host.querySelector('[data-act="minus"]').addEventListener("click", function () {
-      qty = Math.max(1, qty - 1); renderFooter(); renderPrice();
-    });
-    host.querySelector('[data-act="plus"]').addEventListener("click", function () {
-      qty = Math.min(999, qty + 1); renderFooter(); renderPrice();
-    });
-    var input = host.querySelector("#dvQtyInput");
-    input.addEventListener("change", function () {
-      qty = Math.max(1, parseInt(input.value, 10) || 1); renderFooter(); renderPrice();
-    });
-    host.querySelector('[data-act="cart"]').addEventListener("click", function () {
-      var btn = this;
-      var old = btn.textContent;
-      btn.textContent = "已加入 ✓";
-      setTimeout(function () { btn.textContent = old; }, 1200);
     });
   }
 
@@ -280,13 +246,11 @@
           '<div class="dv-price-box"></div>' +
           '<div class="dv-attrs-area"></div>' +
           '<div class="dv-acc-area"></div>' +
-          '<div class="dv-footer-area"></div>' +
         '</div>' +
       '</div>';
     renderGallery();
     renderAttrs();
     renderAccessories();
-    renderFooter();
     renderPrice();
   }
 
@@ -294,7 +258,6 @@
     currentId = id;
     selection = [];
     selectedAcc = {};
-    qty = 1;
     mainImgIndex = 0;
     overlay.hidden = false;
     document.body.style.overflow = "hidden";
@@ -304,7 +267,6 @@
       .then(function (r) { if (!r.ok) throw new Error("详情加载失败"); return r.json(); })
       .then(function (d) {
         detail = d;
-        // 默认选中每个维度的第一个值
         (detail.attrs || []).forEach(function (a, i) {
           if (a.values && a.values.length) selection[i] = a.values[0].id;
         });
@@ -332,6 +294,5 @@
     if (e.key === "Escape" && !overlay.hidden) close();
   });
 
-  // 暴露给 app.js 调用
   window.openProductDetail = open;
 })();
