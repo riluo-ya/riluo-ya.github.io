@@ -1,6 +1,6 @@
 {
   "site": "柔造周边定制 · 商品目录（本地离线版）",
-  "count": 597,
+  "count": 595,
   "categories": [
     {
       "lv1": "亚克力",
@@ -5116,26 +5116,6 @@
       "price_note": ""
     },
     {
-      "id": 1191,
-      "title": "镜面吧唧",
-      "category": {
-        "lv1": "吧唧徽章",
-        "lv2": "特色吧唧"
-      },
-      "image": "assets/images/1191.jpg",
-      "price_first": 4.5,
-      "price_tiers": [
-        {
-          "count": 1,
-          "price_yuan": 4.5,
-          "discount": null
-        }
-      ],
-      "vip_price": null,
-      "vip_promotion": "",
-      "price_note": ""
-    },
-    {
       "id": 1825,
       "title": "开瓶器冰箱贴吧唧",
       "category": {
@@ -5188,26 +5168,6 @@
         {
           "count": 1,
           "price_yuan": 3.5,
-          "discount": null
-        }
-      ],
-      "vip_price": null,
-      "vip_promotion": "",
-      "price_note": ""
-    },
-    {
-      "id": 2169,
-      "title": "瓶盖吧唧",
-      "category": {
-        "lv1": "吧唧徽章",
-        "lv2": "特色吧唧"
-      },
-      "image": "assets/images/2169.jpg",
-      "price_first": 6.5,
-      "price_tiers": [
-        {
-          "count": "1",
-          "price_yuan": 6.5,
           "discount": null
         }
       ],
@@ -10924,26 +10884,6 @@
       "price_note": ""
     },
     {
-      "id": 1419,
-      "title": "样品包",
-      "category": {
-        "lv1": "更多",
-        "lv2": "更多"
-      },
-      "image": "assets/images/1419.jpg",
-      "price_first": 54.9,
-      "price_tiers": [
-        {
-          "count": 1,
-          "price_yuan": 54.9,
-          "discount": null
-        }
-      ],
-      "vip_price": null,
-      "vip_promotion": "",
-      "price_note": ""
-    },
-    {
       "id": 1759,
       "title": "木质吧唧",
       "category": {
@@ -12030,6 +11970,26 @@
         {
           "count": 1,
           "price_yuan": 5.9,
+          "discount": null
+        }
+      ],
+      "vip_price": null,
+      "vip_promotion": "",
+      "price_note": ""
+    },
+    {
+      "id": 3085,
+      "title": "花束镂空折页",
+      "category": {
+        "lv1": "纸制品",
+        "lv2": "折页"
+      },
+      "image": "assets/images/3085.jpg",
+      "price_first": 2.99,
+      "price_tiers": [
+        {
+          "count": 1,
+          "price_yuan": 2.99,
           "discount": null
         }
       ],
